@@ -1,0 +1,25 @@
+{
+  "name": "vercel-render-pdf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small, locked-down Vercel project that turns HTML into PDFs with headless Chromium. Token-authenticated, no other access, every outbound browser request blocked unless allowed.",
+  "license": "MIT",
+  "author": "Brotsky, LLC",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "bun test test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "143.0.4",
+    "pino": "10.3.1",
+    "playwright-core": "1.59.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "@types/node": "22.19.1",
+    "typescript": "^5.9.0"
+  }
+}
