@@ -173,6 +173,24 @@ describe("handleRenderPdfRequest", () => {
     expect(JSON.stringify(logs)).not.toContain("secret");
   });
 
+  test("leaves signed URLs out of error logs", async () => {
+    const fetchFn = (async (url: string) => {
+      throw new TypeError(`Could not fetch ${url}`);
+    }) as unknown as typeof fetch;
+    const { deps, logs } = setup({ fetchFn });
+    const response = await handleRenderPdfRequest(
+      post({
+        htmlUrl: "https://bucket.s3.test/in.html?X-Amz-Signature=private-signature",
+      }),
+      deps
+    );
+    expect(response.status).toBe(502);
+    expect(logs).toContainEqual(
+      expect.objectContaining({ errorName: "TypeError", host: "bucket.s3.test" })
+    );
+    expect(JSON.stringify(logs)).not.toContain("private-signature");
+  });
+
   test("answers 504 on a print timeout and 500 on a crash, closing the browser", async () => {
     for (const [name, status] of [
       ["TimeoutError", 504],
