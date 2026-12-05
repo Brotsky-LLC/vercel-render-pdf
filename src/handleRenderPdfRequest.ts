@@ -38,6 +38,8 @@ const jsonError = (
 
 /** Only the host goes to the logs; a presigned query string is a credential. */
 const hostOf = (url: string): string => new URL(url).host;
+const getErrorName = (error: unknown): string =>
+  error instanceof Error ? error.name : "UnknownError";
 
 const loadHtml = async (
   request: RenderPdfV1Request,
@@ -136,7 +138,7 @@ export const handleRenderPdfRequest = async (
       ...context,
       msg: "Could not load htmlUrl",
       host: hostOf(renderRequest.htmlUrl as string),
-      err: error instanceof Error ? error.message : String(error),
+      errorName: getErrorName(error),
     });
     return jsonError(502, "HTML_FETCH_FAILED", "Could not load htmlUrl");
   }
@@ -157,7 +159,7 @@ export const handleRenderPdfRequest = async (
       ...context,
       msg: "PDF render failed",
       ms: now() - startedAt,
-      err: error instanceof Error ? error.message : String(error),
+      errorName: getErrorName(error),
     });
     return timedOut
       ? jsonError(504, "RENDER_TIMEOUT", "PDF render timed out")
@@ -174,7 +176,7 @@ export const handleRenderPdfRequest = async (
         ...context,
         msg: "PDF upload failed",
         host: hostOf(renderRequest.outputUrl),
-        err: error instanceof Error ? error.message : String(error),
+        errorName: getErrorName(error),
       });
       return jsonError(502, "UPLOAD_FAILED", "Could not upload to outputUrl");
     }

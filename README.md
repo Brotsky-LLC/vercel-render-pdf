@@ -5,11 +5,10 @@ A small Vercel project that turns HTML into PDFs with headless Chromium
 main app's functions stop shipping a 64 MB Chromium binary, and so the code
 that runs a browser cannot reach your database.
 
-**It has no access to anything.** No database, no cloud keys. Its only secret
-is its own bearer token. HTML comes in inline or through a presigned GET link;
-the PDF goes back inline or through a presigned PUT link. Inside the browser,
-every request except `data:`, `blob:` and the origins the caller lists in
-`allowedOrigins` is blocked, and every WebSocket is closed before it connects.
+The service needs no database credentials or cloud keys. HTML comes in inline
+or through a presigned GET link. The PDF goes back inline or through a
+presigned PUT link. The renderer applies the caller's `allowedOrigins` list to
+browser requests and blocks service workers and WebSockets.
 
 ## API
 
@@ -40,7 +39,9 @@ switch callers to it, then move it to `INTERNAL_SERVICE_TOKEN` and clear
 3. Deploy. `vercel.json` gives the render function 300 s and bundles the
    Chromium binary.
 
-The bearer token is the only gate, so Vercel Authentication can stay off.
+Keep the bearer token on trusted application servers. Those callers choose
+`htmlUrl`, `outputUrl`, and `allowedOrigins`. Use links and origins controlled
+by your application when rendering user-submitted content.
 
 ## Logging
 
@@ -55,6 +56,12 @@ bun install
 bun test
 bun run typecheck
 ```
+
+## Credits
+
+[Brotsky, LLC](https://www.brotskydesigns.com) built this service for
+[MyGuardForce](https://www.myguardforce.com). Pull requests are managed with
+[PRLane](https://www.prlane.com).
 
 ## License
 
