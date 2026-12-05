@@ -1,5 +1,11 @@
 # vercel-render-pdf
 
+<p>
+  <a href="https://www.prlane.com/"><img src="https://www.prlane.com/brand/prlane/prlane-symbol-dark.png" alt="" height="24" align="absmiddle"> Proudly uses PRLane</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.brotskydesigns.com/"><img src="https://www.brotskydesigns.com/apple-touch-icon.png" alt="" height="24" align="absmiddle"> By Brotsky, LLC</a>
+</p>
+
 A small Vercel project that turns HTML into PDFs with headless Chromium
 (`@sparticuz/chromium` + `playwright-core`). Run it as its own project so your
 main app's functions stop shipping a 64 MB Chromium binary, and so the code
@@ -9,6 +15,14 @@ The service needs no database credentials or cloud keys. HTML comes in inline
 or through a presigned GET link. The PDF goes back inline or through a
 presigned PUT link. The renderer applies the caller's `allowedOrigins` list to
 browser requests and blocks service workers and WebSockets.
+
+## Used by
+
+<p>
+  <a href="https://www.myguardforce.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.myguardforce.com/myguardforce-logo-dark.svg"><img src="https://www.myguardforce.com/myguardforce-logo.png" alt="" height="24" align="absmiddle"></picture> MyGuardForce</a>
+</p>
+
+MyGuardForce uses the original service to render PDFs from HTML.
 
 ## API
 
@@ -56,12 +70,6 @@ bun install
 bun test
 bun run typecheck
 ```
-
-## Credits
-
-[Brotsky, LLC](https://www.brotskydesigns.com) built this service for
-[MyGuardForce](https://www.myguardforce.com). Pull requests are managed with
-[PRLane](https://www.prlane.com).
 
 ## License
 
