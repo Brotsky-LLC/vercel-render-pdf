@@ -1,10 +1,8 @@
-# vercel-render-pdf
+# Render HTML to PDF on Vercel
 
-<p>
-  <a href="https://www.prlane.com/"><img src="https://www.prlane.com/brand/prlane/prlane-symbol-dark.png" alt="" height="24" align="absmiddle"> Proudly uses PRLane</a>
-  &nbsp;·&nbsp;
-  <a href="https://www.brotskydesigns.com/"><img src="https://www.brotskydesigns.com/apple-touch-icon.png" alt="" height="24" align="absmiddle"> By Brotsky, LLC</a>
-</p>
+Vercel Render PDF is a deployable, token-authenticated HTTP service that converts HTML to PDF using headless Chromium. It is designed to run as a separate Vercel project.
+
+[API contract](./src/contract.ts) · [License](./LICENSE)
 
 A small Vercel project that turns HTML into PDFs with headless Chromium
 (`@sparticuz/chromium` + `playwright-core`). Run it as its own project so your
@@ -15,14 +13,6 @@ The service needs no database credentials or cloud keys. HTML comes in inline
 or through a presigned GET link. The PDF goes back inline or through a
 presigned PUT link. The renderer applies the caller's `allowedOrigins` list to
 browser requests and blocks service workers and WebSockets.
-
-## Used by
-
-<p>
-  <a href="https://www.myguardforce.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.myguardforce.com/myguardforce-logo-dark.svg"><img src="https://www.myguardforce.com/myguardforce-logo.png" alt="" height="24" align="absmiddle"></picture> MyGuardForce</a>
-</p>
-
-MyGuardForce uses the original service to render PDFs from HTML.
 
 ## API
 
@@ -70,6 +60,18 @@ bun install
 bun test
 bun run typecheck
 ```
+
+## Frequently asked questions
+
+### How does the renderer accept HTML and return a PDF?
+
+Send HTML inline or through a presigned GET URL. Receive the PDF inline or send it to a presigned PUT URL. See the API contract for the request and response shapes.
+
+## Credits
+
+[Brotsky, LLC](https://www.brotskydesigns.com) built this service for
+[MyGuardForce](https://www.myguardforce.com). Pull requests are managed with
+[PRLane](https://www.prlane.com).
 
 ## License
 
